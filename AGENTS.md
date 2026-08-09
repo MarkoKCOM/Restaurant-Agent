@@ -36,11 +36,26 @@ pnpm db:seed          # Seed BFF Ra'anana data
 sudo systemctl restart openseat-api  # Restart production API
 ```
 
+## Engineering Principles
+
+These override habit. Apply them to every change.
+
+- Do not preserve backward compatibility by default.
+- Remove obsolete paths instead of adding compatibility layers, fallbacks, or migrations.
+- Keep the simplest implementation that meets current requirements.
+- Avoid speculative abstractions, config, and indirection.
+- Keep modules cleanly separated.
+- Check existing dependencies, docs, and types before reimplementing or adding packages.
+- Prefer long-term architecture over stopgaps meant to be replaced later.
+
+Database migrations are the one exception: they are forward-only history and are
+never rewritten. Everything else obsolete gets deleted, not wrapped.
+
 ## Rules
 
 - **Read `CONVENTIONS.md`** before making changes — it has all coding patterns.
 - All input validated with Zod, all routes enforce tenant isolation.
 - Use JOINs, not N+1 loops. Use transactions for multi-step ops.
 - No `as any`. No `process.env.X!` — use validated `env` from `env.ts`.
-- Commit after each task. Push to main.
+- Commit after each task. Never push directly to `main`: branch, then open a PR.
 - Use `/opsx:propose` for planning features.

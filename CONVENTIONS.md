@@ -254,7 +254,7 @@ try {
 
 - Commit after each completed task
 - Write clear commit messages: `fix:`, `feat:`, `refactor:`, `chore:`
-- Push to `main` branch (direct for now, PRs later)
+- Never push directly to `main`: branch, then open a PR
 - Update `PROGRESS.md` after work sessions
 - Use OpenSpec (`/opsx:propose`) for planning larger changes
 
